@@ -15,8 +15,8 @@ jobs:
       matrix:
         python: ["3.8", "3.10", "3.12", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
         with:
           python-version: ${{ matrix.python }}
       - run: pip install aiohttp
@@ -25,13 +25,13 @@ jobs:
   installer:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: shellcheck install.sh
 
   docker:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
       - run: cp evcc-huawei-scharger-ocpp-bridge.conf bridge.conf
       - run: docker compose up --build --detach
       - name: API answers and state is writable
