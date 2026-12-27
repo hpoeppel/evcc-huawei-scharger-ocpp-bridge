@@ -1,0 +1,45 @@
+name: Tests
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  bridge:
+    runs-on: ubuntu-22.04
+    strategy:
+      fail-fast: false
+      matrix:
+        python: ["3.8", "3.10", "3.12", "3.13"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python }}
+      - run: pip install aiohttp
+      - run: python tests/test_bridge.py
+
+  installer:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck install.sh
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp evcc-huawei-scharger-ocpp-bridge.conf bridge.conf
+      - run: docker compose up --build --detach
+      - name: API answers and state is writable
+        run: |
+          sleep 5
+          curl --fail --silent http://127.0.0.1:8891/ | grep '"connected": false'
+          docker compose restart
+          sleep 5
+          docker compose exec -T scharger-bridge test -s /data/state.json
+      - if: always()
+        run: docker compose logs

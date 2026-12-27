@@ -1,0 +1,52 @@
+name: Bug report
+description: Something does not work as expected
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This is a spare-time project without guaranteed support. German or English are both fine.
+        Before posting: make sure **Scheduled Charging is off** and **Identity Authentication is on** in the FusionSolar app.
+  - type: input
+    id: model
+    attributes:
+      label: Charger model and firmware
+      placeholder: SCharger-22KT-S0, V100R023C10SPC220
+    validations:
+      required: true
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: evcc-huawei-scharger-ocpp-bridge 0.1.0, evcc 0.321.1, Ubuntu 24.04
+    validations:
+      required: true
+  - type: checkboxes
+    id: app
+    attributes:
+      label: Settings in the FusionSolar app
+      options:
+        - label: Scheduled Charging is off
+        - label: Identity Authentication is on
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened, and what did you expect?
+      description: Please include times, so that they can be found in the log.
+    validations:
+      required: true
+  - type: textarea
+    id: status
+    attributes:
+      label: Output of curl http://127.0.0.1:8891/
+      render: json
+  - type: textarea
+    id: log
+    attributes:
+      label: Log
+      description: |
+        Please set `ocpp = true` in section `[log]` of the configuration, restart the bridge and reproduce the problem.
+        Then: journalctl -u evcc-huawei-scharger-ocpp-bridge --since "1 hour ago" > bridge.log
+        Card ids and serial numbers are masked. Host name, IP address and station id are not, so check before posting.
+      render: text
+    validations:
+      required: true

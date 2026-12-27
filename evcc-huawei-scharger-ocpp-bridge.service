@@ -1,0 +1,23 @@
+[Unit]
+Description=OCPP bridge between Huawei SCharger and evcc
+Wants=network-online.target
+After=network-online.target
+Before=evcc.service
+
+[Service]
+# install.sh fills in the installation directory
+ExecStart=/usr/bin/python3 @DIR@/evcc_huawei_scharger_ocpp_bridge.py -c @DIR@/evcc-huawei-scharger-ocpp-bridge.conf -s @DIR@/data/state.json
+Environment=PYTHONUNBUFFERED=1
+User=evcc-scharger
+Group=evcc-scharger
+Restart=always
+RestartSec=5
+ProtectSystem=strict
+ProtectHome=read-only
+ReadWritePaths=@DIR@/data
+PrivateDevices=yes
+NoNewPrivileges=yes
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+
+[Install]
+WantedBy=multi-user.target
